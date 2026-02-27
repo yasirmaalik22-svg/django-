@@ -1,0 +1,95 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <div class="col-lg-8">
+
+        <!-- Post content -->
+        <article>
+
+            <!-- Post header -->
+            <header class="mb-4">
+                <h2 class="fw-bolder mb-1">{{ article.title }}</h2>
+                <div class="text-muted fst-italic mb-2">
+                    {{ article.author.username }}
+                </div>
+            </header>
+
+            <hr>
+
+            <!-- Date -->
+            <p>{{ article.created_date }}</p>
+
+            <hr>
+
+            <!-- Image -->
+            {% if article.article_image %}
+                <figure class="mb-4">
+                    <img class="img-fluid rounded"
+                         src="{{ article.article_image.url }}"
+                         alt="">
+                </figure>
+            {% endif %}
+
+            <hr>
+
+            <!-- Content -->
+            <p class="lead">
+                {{ article.content }}
+            </p>
+
+        </article>
+
+        <!-- Comment Form -->
+        <div class="card my-4">
+            <h5 class="card-header">Yorum Yap</h5>
+            <div class="card-body">
+                <form method="post" action="{% url 'article:addComment' article.id %}">
+                    {% csrf_token %}
+
+                    <div class="mb-3">
+                        <label>Yorum</label>
+                        <textarea
+                            class="form-control"
+                            name="comment"
+                            rows="3"
+                            placeholder="Yorumunuzu yazın..."
+                            required></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Gönder
+                    </button>
+                </form>
+            </div>
+        </div>
+
+        <!-- Comments List -->
+        <div class="mt-5">
+            <h4>Yorumlar ({{ comments.count }})</h4>
+
+            {% for comment in comments %}
+                <div class="card mb-3">
+                    <div class="card-body">
+                        <h6 class="card-subtitle mb-2 text-muted">
+                            {{ comment.comment_author }}
+                            <small class="ms-2">
+                                {{ comment.comment_date|date:"d M Y H:i" }}
+                            </small>
+                        </h6>
+
+                        <p class="card-text mt-2">
+                            {{ comment.comment_content }}
+                        </p>
+                    </div>
+                </div>
+            {% empty %}
+                <p class="text-muted">Henüz yorum yapılmamış.</p>
+            {% endfor %}
+        </div>
+
+    </div>
+</div>
+
+{% endblock body %}

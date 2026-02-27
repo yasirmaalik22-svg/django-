@@ -1,0 +1,24 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class = "jumbotron text-center">
+       <h3>Yazılım bilimi bloğuna hoşgeldiniz</h3>
+       <P>Bu blogta geliştiriciler olarak blog yazalarınızı paylaşabilirsiniz ve insanlara yardımcı olabilirsiniz</P>
+
+</div>
+
+<P>
+
+{% if request.user.is_authenticated %}
+      Giriş yapılmış,{{request.user.username}} adlı kişi tarafından
+
+{% else %}
+      Giriş yapılmamış
+{% endif %}
+
+</P>
+
+
+
+{% endblock body %} 

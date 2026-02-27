@@ -1,0 +1,72 @@
+{% extends "layout.html" %}
+
+{% block body %}
+
+<div class="row">
+    <div class="col-md-8 offset-md-2">
+        <h2>Makaleler</h2> 
+        <hr>
+
+        <form method="get" class="d-flex gap-2" action="">
+            <input
+                type="search"
+                name="q"
+                class="form-control"
+                placeholder="Arama yap..."
+                value="{{ request.GET.q }}"
+            >
+            <button class="btn btn-danger" type="submit">Ara</button>
+        </form>
+    </div>
+</div>
+
+{% if articles %}
+    {% for article in articles %}
+
+    <div class="row mb-4">
+        <div class="col-md-8 offset-md-2">
+            <article>
+
+                <header class="mb-3">
+                    <a href="{% url 'article:detail' article.id %}">
+                        <h2 class="fw-bolder mb-1">{{ article.title }}</h2>
+                    </a>
+
+                    <div class="text-muted fst-italic">
+                        {{ article.author.username }} tarafından yayınlandı
+                    </div>
+
+                    <small>{{ article.created_date }}</small>
+                </header>
+
+                {% if article.article_image %}
+                    <figure class="mb-3">
+                        <img class="img-fluid rounded"
+                             src="{{ article.article_image.url }}"
+                             alt="">
+                    </figure>
+                {% endif %}
+
+                <p class="lead">
+                    {{ article.content|safe|truncatewords:40 }}
+                </p>
+
+                <a style="float:right"
+                   href="{% url 'article:detail' article.id %}"
+                   class="btn btn-danger">
+                    devamını oku..
+                </a>
+
+            </article>
+            <hr>
+        </div>
+    </div>
+
+    {% endfor %}
+{% else %}
+    <div class="alert alert-danger">
+        Makale Bulunamadı
+    </div>
+{% endif %}
+
+{% endblock body %}
